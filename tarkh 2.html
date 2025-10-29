@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: brilliant blues -->
+<!-- Narrative Plan & Structure: The infographic follows a chronological narrative. 1. Hero Title. 2. The 5th Century Councils (Compare goal), using a 2-column grid of Material Design cards to present the two main theological conflicts (Ephesus, Chalcedon). 3. The Great Schism (Organize goal), using a custom HTML/CSS flow-diagram to show the split. 4. The Church in the Middle Ages (Change goal), using a vertical HTML/CSS timeline to show the different periods of Arab rule. 5. The Modern Monastic Revival (Inform/Change goal), using a Chart.js Bar Chart to visualize the quantitative data of newly recognized monasteries from 2013-2017. This structure tells a coherent story from the ancient councils to the modern day. -->
+<!-- Visualization Choices: 
+    1. Data: Pope Cyril/Ephesus vs. Pope Dioscorus/Chalcedon. Goal: Compare. Viz: Two-column HTML/CSS cards. Justification: Cleary separates and presents the two foundational conflicts side-by-side. Method: HTML/Tailwind. (NO SVG).
+    2. Data: The Church Schism. Goal: Organize/Process Flow. Viz: HTML/CSS Fork Diagram. Justification: Visually represents the "split" from a single entity into two branches as described in the text, without using prohibited SVG/Mermaid. Method: HTML/Tailwind. (NO SVG).
+    3. Data: Eras of Arab Rule (Conquest, Governors, Tulunid, Fatimid). Goal: Change (over time). Viz: Vertical HTML/CSS Timeline. Justification: Best way to show a sequence of distinct historical periods. Method: HTML/Tailwind. (NO SVG).
+    4. Data: List of new monasteries with dates (2013-2017). Goal: Inform/Compare. Viz: Bar Chart. Justification: Aggregates the list data into a clear quantitative comparison by year, showing the "revival" trend. Library: Chart.js (Canvas). (NO SVG).
+-->
+<!-- CONFIRMATION: NO Mermaid JS was used. NO SVG graphics were used anywhere in this file. -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انفوجرافيك: تاريخ الكنيسة ج 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0faff;
+            color: #003B4F;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            padding-left: 0;
+            padding-right: 3rem;
+            text-align: left;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: auto;
+            right: 0;
+            transform: translateX(50%);
+        }
+        html[dir="rtl"] .timeline-item:nth-child(even) .timeline-content {
+             margin-left: auto;
+             margin-right: 0;
+             padding-left: 3rem;
+             padding-right: 0;
+             text-align: right;
+        }
+        html[dir="rtl"] .timeline-item:nth-child(even) .timeline-dot {
+            left: 0;
+            right: auto;
+            transform: translateX(-50%);
+        }
+         @media (min-width: 768px) {
+            html[dir="rtl"] .timeline-item:nth-child(odd) .timeline-content {
+                margin-left: auto;
+                margin-right: 50%;
+                padding-left: 2rem;
+                padding-right: 0;
+                text-align: left;
+            }
+            html[dir="rtl"] .timeline-item:nth-child(odd) .timeline-dot {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+            html[dir="rtl"] .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 50%;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 2rem;
+                text-align: right;
+            }
+            html[dir="rtl"] .timeline-item:nth-child(even) .timeline-dot {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-lg p-6 md:p-10 text-center rounded-b-xl">
+        <h1 class="text-3xl md:text-5xl font-bold" style="color: #00A5E0;">كورس تاريخ الكنيسة - الجزء الثاني</h1>
+        <p class="text-lg md:text-xl mt-2" style="color: #003B4F;">من المجامع الكبرى إلى نهضة الرهبنة الحديثة</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-20">
+
+        <section id="councils">
+            <h2 class="text-3xl font-bold text-center mb-4" style="color: #00A5E0;">المجادلات اللاهوتية الكبرى في القرن الخامس</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto mb-12">
+                شهد القرن الخامس جدالات لاهوتية عميقة حددت مسار الإيمان المسيحي. تركزت هذه الجدالات حول طبيعة السيد المسيح، وقادت إلى عقد مجامع مسكونية كبرى.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-2xl p-6 transform hover:scale-105 transition-transform duration-300">
+                    <span class="text-5xl">🏛️</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-2" style="color: #00B9F1;">مجمع أفسس (431 م) والبابا كيرلس</h3>
+                    <p class="text-base leading-relaxed">
+                        في مواجهة "نسطور" بطريرك القسطنطينية، الذي فصل بين طبيعتي المسيح وأنكر أن العذراء هي "والدة الإله" (ثيؤطوكوس)، قاد البابا كيرلس عمود الدين المجمع المسكوني الثالث. أكد المجمع على وحدة طبيعة المسيح (الإله المتجسد) وحرم نسطور، مُثبتًا عقيدة "الثيؤطوكوس".
+                    </p>
+                </div>
+                <div class="bg-white rounded-xl shadow-2xl p-6 transform hover:scale-105 transition-transform duration-300">
+                    <span class="text-5xl">⚖️</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-2" style="color: #00B9F1;">مجمع خلقيدونية (451 م) والبابا ديسقورس</h3>
+                    <p class="text-base leading-relaxed">
+                        دافع البابا ديسقورس "بطل الأرثوذكسية" عن إيمان كنيسة الإسكندرية وعقيدة "الطبيعة الواحدة لله الكلمة المتجسد" التي أقرها البابا كيرلس. رفض المجمع "طومس لاون" الذي نادى بطبيعتين منفصلتين للمسيح. أدى موقف البابا ديسقورس الثابت إلى نفيه، وبدأ الانقسام الكبير في الكنيسة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="schism">
+            <h2 class="text-3xl font-bold text-center mb-4" style="color: #00A5E0;">الانقسام العظيم: طريقان للإيمان</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto mb-12">
+                أدت قرارات مجمع خلقيدونية المثيرة للجدل إلى انقسام الكنيسة الجامعة إلى عائلتين رئيسيتين، وهو انقسام لا يزال قائمًا حتى اليوم، بناءً على قبول أو رفض "طومس لاون".
+            </p>
+            <div class="w-full text-center">
+                <div class="p-4 bg-white shadow-xl rounded-lg border-b-4 border-[#00A5E0] inline-block">
+                    <h3 class="font-bold text-xl">الكنيسة الموحدة</h3>
+                    <p>(قبل 451 م)</p>
+                </div>
+                <div class="h-12 w-1 mx-auto" style="background-color: #00A5E0;"></div>
+                <div class="h-1 w-full max-w-md mx-auto" style="background-color: #00A5E0;"></div>
+                <div class="flex justify-center">
+                    <div class="h-12 w-1 mx-16" style="background-color: #00A5E0;"></div>
+                    <div class="h-12 w-1 mx-16" style="background-color: #00A5E0;"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-white shadow-xl rounded-lg border-t-4" style="border-top-color: #00A5E0;">
+                        <h4 class="font-bold text-xl" style="color: #00A5E0;">الكنائس اللاخلقيدونية</h4>
+                        <p class="font-semibold">(الأرثوذكسية المشرقية)</p>
+                        <p class="mt-2 text-sm">رفضت مجمع خلقيدونية وتمسكت بإيمان البابا كيرلس وديسقورس (مثل: القبطية، السريانية، الأرمنية).</p>
+                    </div>
+                    <div class="p-6 bg-white shadow-xl rounded-lg border-t-4" style="border-top-color: #33D3FF;">
+                        <h4 class="font-bold text-xl" style="color: #33D3FF;">الكنائس الخلقيدونية</h4>
+                        <p class="font-semibold">(الروم الأرثوذكس والكاثوليك)</p>
+                        <p class="mt-2 text-sm">قبلت مجمع خلقيدونية و "طومس لاون" (مثل: القسطنطينية، روما).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="timeline">
+            <h2 class="text-3xl font-bold text-center mb-4" style="color: #00A5E0;">الكنيسة القبطية تحت الحكم العربي</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto mb-12">
+                بعد نهاية العصر البيزنطي، دخلت مصر في حقبة جديدة تحت الحكم العربي. كان هذا العصر مزيجًا من فترات التسامح والاضطهاد، وشهد قيام دول مستقلة أثرت بشكل مختلف على حياة الأقباط.
+            </p>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute top-0 h-full w-1 md:left-1/2 md:-translate-x-1/2" style="background-color: #00A5E0; left: 0;"></div>
+                
+                <div class="relative mb-12 timeline-item">
+                    <div class="absolute top-2 w-5 h-5 rounded-full border-4 border-white timeline-dot" style="background-color: #00B9F1; left: 0; transform: translateX(-50%);"></div>
+                    <div class="p-6 bg-white shadow-xl rounded-lg ml-8 md:w-1/2 md:ml-auto md:mr-1/2 md:pl-10 timeline-content">
+                        <span class="font-bold text-lg" style="color: #00B9F1;">641 م: الفتح الإسلامي</span>
+                        <p class="mt-1">انتهاء الحكم البيزنطي. في البداية، نظر الأقباط إلى الحكام الجدد كمنقذين من الاضطهاد الديني البيزنطي (الخلقيدوني).</p>
+                    </div>
+                </div>
+
+                <div class="relative mb-12 timeline-item">
+                    <div class="absolute top-2 w-5 h-5 rounded-full border-4 border-white timeline-dot" style="background-color: #00B9F1; left: 0; transform: translateX(-50%);"></div>
+                    <div class="p-6 bg-white shadow-xl rounded-lg ml-8 md:w-1/2 md:ml-0 md:mr-auto md:pr-10 timeline-content">
+                        <span class="font-bold text-lg" style="color: #00B9F1;">عصر الولاة (الأموي والعباسي)</span>
+                        <p class="mt-1">فترة حكم ولاة معينين من قبل الخلفاء. تباينت هذه الفترة بين التسامح وفرض ضرائب باهظة (مثل الجزية) والتضييق على بناء الكنائس.</p>
+                    </div>
+                </div>
+
+                <div class="relative mb-12 timeline-item">
+                    <div class="absolute top-2 w-5 h-5 rounded-full border-4 border-white timeline-dot" style="background-color: #00B9F1; left: 0; transform: translateX(-50%);"></div>
+                    <div class="p-6 bg-white shadow-xl rounded-lg ml-8 md:w-1/2 md:ml-auto md:mr-1/2 md:pl-10 timeline-content">
+                        <span class="font-bold text-lg" style="color: #00B9F1;">الدول المستقلة (الطولونية والإخشيدية)</span>
+                        <p class="mt-1">شهدت مصر فترات من الاستقلال النسبي تحت حكم أحمد بن طولون (868 م) والإخشيديين (935 م)، والتي اتسمت بالاستقرار والرخاء النسبي للأقباط.</p>
+                    </div>
+                </div>
+
+                <div class="relative mb-12 timeline-item">
+                    <div class="absolute top-2 w-5 h-5 rounded-full border-4 border-white timeline-dot" style="background-color: #00B9F1; left: 0; transform: translateX(-50%);"></div>
+                    <div class="p-6 bg-white shadow-xl rounded-lg ml-8 md:w-1/2 md:ml-0 md:mr-auto md:pr-10 timeline-content">
+                        <span class="font-bold text-lg" style="color: #00B9F1;">الدولة الفاطمية (969 م)</span>
+                        <p class="mt-1">فترة ازدهار نسبي وحرية دينية للأقباط، وشاركوا في مناصب عليا بالدولة. الاستثناء المظلم كان عهد "الحاكم بأمر الله" الذي اضطهد المسيحيين وهدم الكنائس.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="monasticism">
+            <h2 class="text-3xl font-bold text-center mb-4" style="color: #00A5E0;">نهضة الرهبنة الحديثة</h2>
+            <p class="text-lg text-center max-w-3xl mx-auto mb-12">
+                في العصر الحديث، تشهد الكنيسة القبطية نهضة رهبانية مباركة، تتمثل في إعادة إحياء أديرة قديمة والاعتراف الرسمي بأديرة جديدة في مصر وجميع أنحاء العالم. يوضح الرسم البياني التالي عدد الأديرة التي اعترف بها المجمع المقدس في الفترة بين 2013 و 2017 كنраوذج لهذه النهضة.
+            </p>
+            <div class="bg-white rounded-xl shadow-2xl p-6">
+                <div class="chart-container">
+                    <canvas id="monasteryChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-sm" style="color: #003B4F;">
+                    يوضح هذا الرسم البياني عدد الأديرة الجديدة التي اعترف بها المجمع المقدس سنويًا، بناءً على البيانات الواردة في المنهج (2013-2017).
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 mt-16" style="background-color: #00A5E0;">
+        <p class="text-white">تم إنشاء هذا الانفوجرافيك بناءً على "كورس تاريخ الكنيسة - الجزء الثاني" | منهج إعداد الخدام 2024-2025</p>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            try {
+                const ctx = document.getElementById('monasteryChart').getContext('2d');
+                
+                const chartData = {
+                    labels: ['2013', '2014', '2015', '2016', '2017'],
+                    datasets: [{
+                        label: 'أديرة تم الاعتراف بها',
+                        data: [5, 1, 1, 4, 2],
+                        backgroundColor: '#00A5E0',
+                        borderColor: '#00B9F1',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                };
+
+                const chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1,
+                                color: '#003B4F',
+                                font: {
+                                    family: "'Cairo', sans-serif"
+                                }
+                            }
+                        },
+                        x: {
+                             ticks: {
+                                color: '#003B4F',
+                                font: {
+                                    family: "'Cairo', sans-serif"
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'الأديرة الجديدة المعترف بها سنوياً (2013-2017)',
+                            color: '#003B4F',
+                            font: {
+                                size: 18,
+                                family: "'Cairo', sans-serif"
+                            }
+                        },
+                        tooltip: {
+                            titleFont: {
+                                family: "'Cairo', sans-serif"
+                            },
+                            bodyFont: {
+                                family: "'Cairo', sans-serif"
+                            },
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                };
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: chartData,
+                    options: chartOptions
+                });
+
+            } catch (e) {
+                console.error("Chart.js failed to load:", e);
+            }
+        });
+    </script>
+
+</body>
+</html>
